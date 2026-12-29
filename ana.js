@@ -20,7 +20,7 @@
     ne.addEventListener("pointermove", function (e) { if (!etkin) return; var r = ne.getBoundingClientRect(); hx = e.clientX - r.left; hy = e.clientY - r.top; if (!don) don = requestAnimationFrame(adim); });
     ne.addEventListener("pointerleave", function () { ne.classList.remove("acik"); });
   }
-  /* kaydirmaya bagli: kart destesi kuculur, serit kavis cizer */
+  /* kaydirmaya bagli: kart destesi kuculur, serit yana kayar */
   var kart = hep(".deste .oda-kart"), yay = document.querySelector(".yay"), ys = yay && yay.querySelector(".yay-s"), fg = yay ? hep("figure", yay) : [], tnf = hep(".tn-f img"), bekle = 0;
   function ciz() {
     bekle = 0; var H = innerHeight, G = innerWidth;
@@ -33,11 +33,11 @@
       var r = yay.getBoundingClientRect();
       if (r.top < H && r.bottom > 0) {
         var p = (H - r.top) / (H + r.height), fazla = ys.scrollWidth - G, kay = genis.matches ? -(fazla + 0) * p : 0;
-        if (genis.matches) fg.forEach(function (f) { var m = (f.offsetLeft + f.offsetWidth / 2 + kay - G / 2) / G; f.style.transform = "translate3d(" + kay.toFixed(1) + "px," + (m * m * 190).toFixed(1) + "px,0) rotate(" + (m * 13).toFixed(2) + "deg)"; });
+        if (genis.matches) fg.forEach(function (f) { f.style.transform = "translate3d(" + kay.toFixed(1) + "px,0,0)"; });
         else fg.forEach(function (f) { f.style.transform = ""; });
       }
     }
-    if (tnf.length && !az) { var q = tnf[0].parentNode.getBoundingClientRect(); if (q.top < H && q.bottom > 0) tnf[1].style.transform = "translate3d(0," + ((q.top + q.height / 2 - H / 2) * -.12).toFixed(1) + "px,0)"; }
+    if (tnf.length && !az && !matchMedia('(min-width:981px)').matches) { var q = tnf[0].parentNode.getBoundingClientRect(); if (q.top < H && q.bottom > 0) tnf[1].style.transform = "translate3d(0," + ((q.top + q.height / 2 - H / 2) * -.12).toFixed(1) + "px,0)"; }
   }
   function iste() { if (!bekle) bekle = requestAnimationFrame(ciz); }
   addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); ciz();
