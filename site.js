@@ -56,7 +56,7 @@
     });
   });
   var L = hep(".foto"); if (!L.length) return;
-  var ing = { tr: ["Kapat", "Önceki fotoğraf", "Sonraki fotoğraf"], en: ["Close", "Previous photo", "Next photo"], ru: ["Закрыть", "Предыдущее фото", "Следующее фото"] }[document.documentElement.lang];
+  var ing = { tr: ["Kapat", "Önceki fotoğraf", "Sonraki fotoğraf"], en: ["Close", "Previous photo", "Next photo"], de: ["Schließen", "Vorheriges Foto", "Nächstes Foto"], ru: ["Закрыть", "Предыдущее фото", "Следующее фото"] }[document.documentElement.lang];
   var ik = function (d) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var D = document.createElement("dialog"), sira = [], n = 0; D.className = "isik";
   D.innerHTML = '<img alt=""><p aria-live="polite"></p><button type="button" class="kap" aria-label="' + ing[0] + '">' + ik("M6 6l12 12M18 6L6 18") + '</button><button type="button" class="on" aria-label="' + ing[1] + '">' + ik("M15 5l-7 7 7 7") + '</button><button type="button" class="so" aria-label="' + ing[2] + '">' + ik("M9 5l7 7-7 7") + "</button>";
